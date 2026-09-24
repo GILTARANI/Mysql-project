@@ -1,0 +1,6 @@
+mysql-connector-python
+python-dotenv
+groq
+pandas
+streamlit
+scikit-learn

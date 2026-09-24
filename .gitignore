@@ -1,15 +1,4 @@
-# Ignore temporary or secret files
-.env
-*.log
-*.tmp
-
-# Ignore system files
-.DS_Store
-Thumbs.db
-
-# Ignore IDE/editor settings
-.vscode/
-.idea/
-
-# Ignore backups or dump temp files
-*.bak
+﻿.env
+.venv/
+__pycache__/
+*.pyc
