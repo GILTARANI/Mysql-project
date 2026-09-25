@@ -1,35 +1,121 @@
-# Hospital Data Management System 🏥
+# AI-Powered Hospital Data Management System
 
-## 📌 Overview
-A SQL-based project designed to manage hospital operations including patient details, doctor records, appointments, billing, and medical history.  
-This system ensures organized and efficient hospital data management.
+## Overview
 
-## 🎯 Main Features
-- Manage patient and doctor records.
-- Schedule and track appointments.
-- Maintain medical records and billing.
-- Trigger added to prevent duplicate appointments.
-- Cloud-compatible SQL structure for scalable deployment.
+An AI-powered hospital data management system that combines **Python, MySQL, NLP, and Large Language Models (LLMs)** to allow users to interact with hospital data using natural language.
 
-## 🧠 Database Schema
-- **patients** (patient details)
-- **doctors** (doctor information)
-- **appointments** (links patient-doctor schedules)
-- **medicalrecords** (stores diagnoses & prescriptions)
-- **billing** (handles payments)
+Instead of manually writing SQL queries, users can enter questions such as:
 
-## ☁️ Cloud Relevance
-Can be hosted on AWS RDS, Google Cloud SQL, or Azure Database for centralized hospital access and backup.
+```text
+Show all patients who have appointments today.
+```
 
-## 🧩 ER Diagram
-The ER diagram connects patients, doctors, appointments, medical records, and billing with proper relationships.
+The system converts the question into an SQL query, validates it, executes it on the hospital database, and returns the result in a readable format.
 
-## 💡 Tools Used
-- MySQL / MariaDB
-- Workbench for ER Design
-- Optional: Cloud SQL for deployment
+## Main Features
 
-## 👨‍💻 Author
+- Converts natural language questions into SQL queries using an LLM.
+- Connects Python with a MySQL hospital database.
+- Manages patients, doctors, appointments, medical records, and billing data.
+- Uses database schema information to generate relevant SQL queries.
+- Validates generated SQL before execution.
+- Restricts unsafe database operations for improved security.
+- Prevents duplicate appointments using a database trigger.
+- Generates user-friendly responses from database results.
+
+## System Workflow
+
+```text
+User Question
+     |
+     v
+Natural Language Processing / LLM
+     |
+     v
+NL-to-SQL Conversion
+     |
+     v
+SQL Validation
+     |
+     v
+MySQL Database
+     |
+     v
+Query Result
+     |
+     v
+User-Friendly Answer
+```
+
+## Database Schema
+
+The system uses the following main tables:
+
+- **patients** – Stores patient information.
+- **doctors** – Stores doctor details.
+- **appointments** – Manages patient-doctor appointments.
+- **medicalrecords** – Stores diagnoses and prescriptions.
+- **billing** – Manages billing and payment information.
+
+## Project Structure
+
+```text
+AI_hospital_system/
+│
+├── ai_query.py
+├── answer_generator.py
+├── db_connection.py
+├── nl_to_sql.py
+├── schema.py
+├── schema_context.py
+├── sql_validator.py
+├── requirements.txt
+├── test_ai.py
+├── test_connection.py
+└── test_queries.py
+```
+
+## Technologies Used
+
+- Python
+- MySQL
+- Natural Language Processing (NLP)
+- Large Language Models (LLMs)
+- Groq API
+- SQL
+- Git & GitHub
+
+## Security
+
+- API keys are stored using environment variables and are not committed to GitHub.
+- Generated SQL queries are validated before execution.
+- Database access can be restricted to read-only operations for safer AI-generated queries.
+
+## Example
+
+**User Question:**
+
+```text
+Show all doctors in the Cardiology department.
+```
+
+**Generated SQL:**
+
+```sql
+SELECT * FROM doctors
+WHERE specialization = 'Cardiology';
+```
+
+The query is validated and executed against the MySQL database, and the result is returned to the user in a readable format.
+
+## Future Improvements
+
+- Develop a web-based user interface.
+- Add conversational context for follow-up questions.
+- Improve handling of complex natural-language queries.
+- Deploy the application and database to cloud infrastructure.
+
+## Author
+
 **Gilta Rani V**  
-Francis Xavier Engineering College  
-Email: gilta2810@gmail.com
+Francis Xavier Engineering College
